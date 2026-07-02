@@ -1398,6 +1398,21 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
       img.style.display = 'none'; frame.style.display = 'none'; pre.style.display = 'none'; err.style.display = 'none';
       if (spinner) spinner.style.display = 'flex';
 
+      // If we preloaded this path via an Image, prefer the cached Image (no fetch)
+      const preImg = window.certPreloads && window.certPreloads[path];
+      if (preImg && preImg.complete && preImg.naturalWidth) {
+        if (spinner) spinner.style.display = 'none';
+        img.src = path; img.style.display = 'block'; img.draggable = false; img.oncontextmenu = e => e.preventDefault();
+        return;
+      }
+      if (preImg && !preImg.complete) {
+        // still loading in background — attach handlers and show spinner
+        img.style.display = 'none';
+        preImg.onload = () => { if (spinner) spinner.style.display = 'none'; img.src = path; img.style.display = 'block'; };
+        preImg.onerror = () => { if (spinner) spinner.style.display = 'none'; err.style.display = 'block'; err.textContent = `Error loading ${path}`; };
+        return;
+      }
+
       try {
         const res = await fetch(path, { method: 'GET' });
         if (!res.ok) {
@@ -1481,29 +1496,47 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
     return { open, close };
   })();
 
-  // Map certificate IDs used in the page to arrays of local filenames (or paths)
-  function openCertModal(certId){
-    const mapping = {
-      // Google Analytics — show the WebP badge(s)
-      'google-analytics': [
-        'Google_Analytics_Certification.png',
-        'google_badge.png'
-      ],
-      // HackerRank — SQL (Intermediate)
-      'sql-intermediate': [
-        'SQL(Intermediate) HACKERRANK.png'
-      ],
-      // LinkedIn SQL Essential — certificate
-      'sql-essential': [
-        'SQL_Essential_training.png'
-      ],
-      // AlexTheAnalyst — Data Analyst bootcamp certificate
-      'data-analyst-bootcamp': [
-        'Data_analytics_bootcamp.png'
-      ]
-    };
+    // Map certificate IDs used in the page to arrays of local filenames (or paths)
+  const CERT_MAPPING = {
+    // Google Analytics — show the badge(s)
+    'google-analytics': [
+      'Google_Analytics_Certification.png',
+      'google_badge.png'
+    ],
+    // HackerRank — SQL (Intermediate)
+    'sql-intermediate': [
+      'SQL(Intermediate) HACKERRANK.png'
+    ],
+    // LinkedIn SQL Essential — certificate
+    'sql-essential': [
+      'SQL_Essential_training.png'
+    ],
+    // AlexTheAnalyst — Data Analyst bootcamp certificate
+    'data-analyst-bootcamp': [
+      'Data_analytics_bootcamp.png'
+    ]
+  };
 
-    const files = mapping[certId] || [];
+  // Lightweight in-memory preloads for certificate images to eliminate open-time delay
+  window.certPreloads = window.certPreloads || {};
+  function preloadCertificate(path){
+    if (!path) return;
+    if (window.certPreloads[path]) return;
+    const img = new Image();
+    img.src = path;
+    // keep the Image object so the browser cache gets populated
+    img.onload = () => { /* cached */ };
+    img.onerror = () => { /* ignore preload errors */ };
+    window.certPreloads[path] = img;
+  }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    // Preload all certificate images in the background (low priority)
+    Object.values(CERT_MAPPING).flat().forEach(p => preloadCertificate(p));
+  });
+
+  function openCertModal(certId){
+    const files = CERT_MAPPING[certId] || [];
     certModal.open(certId, 'Certificate', files);
   }
 
