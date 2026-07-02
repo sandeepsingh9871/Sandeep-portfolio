@@ -1372,11 +1372,12 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
             <div style="font-size:0.85rem;color:var(--text2)"></div>
             <div id="cert-modal-actions" style="display:flex;gap:8px"></div>
           </div>
-          <div id="cert-modal-view" style="flex:1;overflow:hidden;background:var(--surface);display:flex;align-items:center;justify-content:center;padding:8px;">
+          <div id="cert-modal-view" style="flex:1;overflow:hidden;background:var(--surface);display:flex;align-items:center;justify-content:center;padding:8px;position:relative;">
             <img id="cert-modal-img" src="" alt="certificate image" style="display:none;max-width:calc(100% - 32px);max-height:calc(90vh - 140px);width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,0.4);background:#fff" />
             <iframe id="cert-modal-frame" src="" title="Certificate viewer" style="width:100%;height:calc(90vh - 140px);border:0;background:transparent;display:none;" allowfullscreen></iframe>
             <pre id="cert-modal-pre" style="width:100%;height:calc(90vh - 140px);margin:0;padding:12px;overflow:auto;display:none;color:var(--text2);font-family:JetBrains Mono,monospace;font-size:13px;white-space:pre-wrap;background:var(--surface);border-radius:6px"></pre>
             <div id="cert-modal-error" style="display:none;color:var(--text2);padding:12px"></div>
+            <div id="cert-modal-spinner" style="display:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:0.95rem">Loading…</div>
           </div>
         </div>
       </div>`;
@@ -1386,38 +1387,52 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
       overlay.addEventListener('contextmenu', e => e.preventDefault());
     });
 
+    let currentObjectUrl = null;
     async function openFileInViewer(path){
       const img = document.getElementById('cert-modal-img');
       const frame = document.getElementById('cert-modal-frame');
       const pre = document.getElementById('cert-modal-pre');
       const err = document.getElementById('cert-modal-error');
+      const spinner = document.getElementById('cert-modal-spinner');
       // reset
       img.style.display = 'none'; frame.style.display = 'none'; pre.style.display = 'none'; err.style.display = 'none';
+      if (spinner) spinner.style.display = 'flex';
 
       try {
         const res = await fetch(path, { method: 'GET' });
         if (!res.ok) {
+          if (spinner) spinner.style.display = 'none';
           err.style.display = 'block'; err.textContent = `Unable to load ${path} — ${res.status} ${res.statusText}`;
           return;
         }
         const ct = res.headers.get('content-type') || '';
-        // Image types — render with <img> for proper scaling
+        // Image types — use blob + object URL to avoid duplicate browser requests
         if (ct.startsWith('image/') || path.toLowerCase().match(/\.(png|jpe?g|gif|webp)$/)) {
-          img.src = path; img.style.display = 'block';
+          const blob = await res.blob();
+          if (currentObjectUrl) { URL.revokeObjectURL(currentObjectUrl); currentObjectUrl = null; }
+          const objUrl = URL.createObjectURL(blob);
+          currentObjectUrl = objUrl;
+          img.style.display = 'none';
+          img.src = objUrl;
           img.draggable = false;
           img.oncontextmenu = e => e.preventDefault();
+          img.onload = () => { if (spinner) spinner.style.display = 'none'; img.style.display = 'block'; };
+          img.onerror = () => { if (spinner) spinner.style.display = 'none'; err.style.display = 'block'; err.textContent = `Error rendering ${path}`; };
         } else if (ct.includes('application/pdf') || path.toLowerCase().endsWith('.pdf')) {
+          if (spinner) spinner.style.display = 'none';
           frame.src = path; frame.style.display = 'block';
         } else if (ct.includes('application/json') || path.toLowerCase().endsWith('.json')) {
           const text = await res.text();
-            try { pre.textContent = JSON.stringify(JSON.parse(text), null, 2); }
-            catch(e){ pre.textContent = text; }
-            pre.style.display = 'block';
+          try { pre.textContent = JSON.stringify(JSON.parse(text), null, 2); }
+          catch(e){ pre.textContent = text; }
+          if (spinner) spinner.style.display = 'none';
+          pre.style.display = 'block';
         } else {
-          // fallback to iframe
+          if (spinner) spinner.style.display = 'none';
           frame.src = path; frame.style.display = 'block';
         }
       } catch (errFetch) {
+        if (spinner) spinner.style.display = 'none';
         err.style.display = 'block'; err.textContent = `Error loading ${path}: ${errFetch.message}`;
       }
     }
@@ -1447,6 +1462,10 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
       el.style.display = 'none';
       const frame = document.getElementById('cert-modal-frame');
       if (frame) frame.src = '';
+      // revoke any blob URL we created for images
+      if (currentObjectUrl) { URL.revokeObjectURL(currentObjectUrl); currentObjectUrl = null; }
+      const img = document.getElementById('cert-modal-img'); if (img) { img.src = ''; img.style.display = 'none'; }
+      const spinner = document.getElementById('cert-modal-spinner'); if (spinner) spinner.style.display = 'none';
       document.body.style.overflow = '';
     }
 
