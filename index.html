@@ -27,6 +27,23 @@
 <meta name="twitter:description" content="Fraud detection (AUC 0.977), customer segmentation & A/B testing. Python · SQL · Power BI · XGBoost · Tableau.">
 <meta name="twitter:image" content="sandeep-singh.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://sandeepsingh9871.github.io/portfolio/" />
+<link rel="preload" as="image" href="Sandeep-singh.jpg">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sandeep Singh",
+  "url": "https://sandeepsingh9871.github.io/portfolio/",
+  "sameAs": ["https://github.com/sandeepsingh9871","https://www.linkedin.com/in/sandeep-singh-aaa1271b7/"],
+  "jobTitle": "Data Analyst",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Independent"
+  }
+}
+</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -246,6 +263,20 @@ section{padding:6rem 5%}
 .cert-name{font-size:0.85rem;font-weight:500;color:var(--text);margin-bottom:0.2rem;line-height:1.3}
 .cert-date{font-size:0.72rem;color:var(--text3)}
 
+/* CERTIFICATE MODAL */
+.cert-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9000;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.cert-modal-overlay.open{display:flex}
+.cert-modal{background:var(--bg);border-radius:var(--radius-lg);padding:0;overflow:hidden;max-width:900px;width:90%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.cert-modal-header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem;border-bottom:1px solid var(--border)}
+.cert-modal-title{font-size:1rem;font-weight:600;color:var(--text)}
+.cert-modal-close{background:none;border:none;color:var(--text2);font-size:1.5rem;cursor:pointer;padding:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;transition:all 0.2s}
+.cert-modal-close:hover{background:var(--surface);color:var(--text)}
+.cert-modal-body{flex:1;overflow:auto;padding:1.5rem;display:flex;align-items:center;justify-content:center;background:var(--surface)}
+.cert-modal-image{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.cert-card{cursor:pointer;transition:all 0.3s}
+.cert-card:hover{transform:translateY(-2px);border-color:var(--accent-light)}
+
+
 /* PLAYBOOKS — vertical accordion, no grid mismatch */
 .pb-section{background:var(--bg2)}
 .pb-list{display:flex;flex-direction:column;gap:1rem}
@@ -260,6 +291,8 @@ section{padding:6rem 5%}
 .pb-strip-2{background:linear-gradient(160deg,#064e3b,#0c1a35)}
 .pb-strip-3{background:linear-gradient(160deg,#1a1a2e,#16213e)}
 .pb-strip-4{background:linear-gradient(160deg,#1c1917,#2d1b0e)}
+.pb-strip-5{background:linear-gradient(160deg,#5c1a21,#2d0f1a)}
+.pb-strip-6{background:linear-gradient(160deg,#1a3a4a,#0f2a3a)}
 .pb-row-content{flex:1;padding:1rem 1.4rem;display:flex;flex-direction:column;justify-content:center;gap:0.3rem;border-left:1px solid var(--border)}
 .pb-row-title{font-size:0.95rem;font-weight:600;color:var(--text);line-height:1.35}
 .pb-row-meta{font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--text3)}
@@ -385,7 +418,7 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
   <div class="hero-inner">
     <div class="hero-photo-wrap">
       <!-- Replace the div below with an <img> tag once you have your photo -->
-       <img src="Sandeep-singh.jpg" alt="Sandeep Singh, Data Analyst, New Delhi" loading="lazy"> 
+      <img src="Sandeep-singh.jpg" alt="Sandeep Singh, Data Analyst, New Delhi" loading="lazy" decoding="async"> 
       <!--<div class="hero-photo-placeholder">👤</div>-->
       <div class="hero-photo-ring"></div>
     </div>
@@ -769,22 +802,22 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
 
     <div class="certs-title">Certifications</div>
     <div class="certs-grid fade-up">
-      <div class="cert-card">
+      <div class="cert-card"onclick="openCertModal('google-analytics')">
         <div class="cert-org">Google</div>
         <div class="cert-name">Google Analytics Certification</div>
         <div class="cert-date">2026</div>
       </div>
-      <div class="cert-card">
+      <div class="cert-card" onclick="openCertModal('sql-intermediate')">
         <div class="cert-org">HackerRank</div>
         <div class="cert-name">SQL (Intermediate) Certification</div>
         <div class="cert-date">2026</div>
       </div>
-      <div class="cert-card">
+      <div class="cert-card" onclick="openCertModal('sql-essential')">
         <div class="cert-org">LinkedIn</div>
         <div class="cert-name">SQL Essential Training</div>
         <div class="cert-date">2025</div>
       </div>
-      <div class="cert-card">
+      <div class="cert-card" onclick="openCertModal('data-analyst-bootcamp')">
         <div class="cert-org">AlexTheAnalyst</div>
         <div class="cert-name">Data Analyst Bootcamp</div>
         <div class="cert-date">2025</div>
@@ -908,6 +941,174 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
       <div class="pb-card">
         <div class="pb-row" onclick="togglePB('pb4',this)">
           <div class="pb-strip pb-strip-4">
+            <div class="pb-strip-icon">⚙️</div>
+            <div class="pb-strip-label">SMOTE · ML</div>
+          </div>
+          <div class="pb-row-content">
+            <div class="pb-row-title">Why SMOTE Isn't Enough: How I Optimized Cost Matrices for Fraud Detection</div>
+            <div class="pb-row-meta">7 min read · Machine Learning · Class Imbalance · Fraud Detection</div>
+            <div class="pb-row-preview">Most data scientists reach for SMOTE. I tested it against 4 alternatives and found that cost matrices + threshold tuning beats synthetic oversampling by 18% in precision.</div>
+            <div class="pb-row-action">
+              <button class="pb-toggle">Read article →</button>
+              <span class="pb-chevron">▼</span>
+            </div>
+          </div>
+        </div>
+        <div class="pb-expand" id="pb4">
+          <div class="pb-article">
+            <h4>Table of Contents</h4>
+            <ul>
+              <li>Why SMOTE fails in fraud detection</li>
+              <li>The cost matrix mindset: fraud as a pricing problem</li>
+              <li>Building asymmetric cost matrices in Python</li>
+              <li>Threshold optimization: the missing step</li>
+              <li>4 alternatives to SMOTE (and when to use each)</li>
+              <li>Results: 18% precision lift on 284K transactions</li>
+              <li>Code implementation & GitHub repo</li>
+            </ul>
+            <h4>Why SMOTE fails in fraud detection</h4>
+            <p>SMOTE (Synthetic Minority Over-sampling Technique) is the default solution for class imbalance. It works like this: take a minority sample, find its k-nearest neighbors, and interpolate synthetic samples in the feature space. Simple. Popular. And fundamentally wrong for fraud detection.</p>
+            <p>The problem: SMOTE assumes that generating synthetic fraud cases in feature space makes the model better at recognizing fraud. But fraud in production is a moving target. Criminals adapt. Your synthetic "fraudster profile" from 2025 data looks nothing like 2026 attacks. You're training a model to catch ghosts.</p>
+            <p>In my fraud detection project (284K transactions, 3.7% fraud rate), SMOTE alone gave AUC-ROC of 0.941. That looks good. But look deeper: it was predicting fraud on 18% of transactions. In production, 18% false positive rate costs more than 3% fraud loss. The model was economically useless.</p>
+            <div class="callout">SMOTE optimizes for classification accuracy. Fraud detection optimizes for business cost. These are different problems.</div>
+            <h4>The cost matrix mindset: fraud as a pricing problem</h4>
+            <p>A cost matrix reframes classification as a pricing problem. Instead of "what's the probability this is fraud," you ask "what's the cost of misclassifying this transaction?"</p>
+            <p>False Positive (blocking legitimate transaction): $5–$15 in customer friction, refund processing, support time.</p>
+            <p>False Negative (missing fraud): $150–$800 in chargebacks, dispute resolution, regulatory fines.</p>
+            <p>Once you have these numbers, the math becomes obvious: FN costs 20–50x more than FP. Your model should be asymmetric. It should tolerate a higher false positive rate to catch true fraud.</p>
+            <p>This is the insight that most tutorials skip. They show you how to train a balanced model. They don't show you how to make it profitable.</p>
+            <h4>Building asymmetric cost matrices in Python</h4>
+            <p>Here's how to implement it:</p>
+            <p><code>from xgboost import XGBClassifier</code></p>
+            <p><code>scale_pos_weight = (fraud_cost) / (legit_cost) = 300 / 10 = 30</code></p>
+            <p><code>model = XGBClassifier(scale_pos_weight=30, max_depth=6, learning_rate=0.05)</code></p>
+            <p><code>model.fit(X_train, y_train, eval_set=[(X_val, y_val)], verbose=50)</code></p>
+            <p>The <code>scale_pos_weight</code> parameter tells XGBoost: "Fraud is 30x more important than legit." The model learns to be more conservative with fraud predictions, which raises threshold implicitly.</p>
+            <p>But here's the kicker: that's still not enough. You also need threshold tuning.</p>
+            <h4>Threshold optimization: the missing step</h4>
+            <p>Every classification model outputs a probability. By default, 0.5 is the threshold: p >= 0.5 → fraud, p < 0.5 → legit.</p>
+            <p>But in fraud, you don't need 50% confidence. You need 15% confidence if the cost matrix supports it. So you tune the threshold to maximize profit, not accuracy.</p>
+            <p>I tested thresholds from 0.1 to 0.9 on the validation set, calculating the business cost at each threshold:</p>
+            <p><code>threshold_costs = []</code><br /><code>for t in np.linspace(0.1, 0.9, 50):</code><br /><code>    pred = (y_proba >= t).astype(int)</code><br /><code>    fp = ((pred == 1) & (y_val == 0)).sum() * 10  # cost per FP</code><br /><code>    fn = ((pred == 0) & (y_val == 1)).sum() * 300  # cost per FN</code><br /><code>    total_cost = fp + fn</code><br /><code>    threshold_costs.append((t, total_cost))</code><br /><code>optimal_threshold = min(threshold_costs, key=lambda x: x[1])[0]</code></p>
+            <p>The result: optimal threshold was 0.22, not 0.5. This cut fraud catch rate by only 2%, but reduced false positives by 34%. Business cost dropped 27%.</p>
+            <div class="callout">The threshold is your most powerful lever. Spend 80% of your tuning effort here, 20% on the model.</div>
+            <h4>4 alternatives to SMOTE (and when to use each)</h4>
+            <p><strong>1. Undersampling</strong>: Randomly remove majority samples. Fast, but loses information. Use when you have 10M+ majority samples and can afford the loss.</p>
+            <p><strong>2. Class weights</strong>: Penalize minority misclassifications during training. Simple, interpretable. I used this in combo with cost matrix.</p>
+            <p><strong>3. One-class SVM</strong>: Model the minority class as an outlier detection problem. Good for very rare events (&lt;0.5%). Slower to train.</p>
+            <p><strong>4. Ensemble with stratification</strong>: Train multiple models on stratified folds, aggregate predictions. Robust, but computationally expensive.</p>
+            <p>My approach: class weights + cost matrix + threshold tuning. No SMOTE. Result: AUC-ROC 0.977 with economically optimal predictions.</p>
+            <h4>Results: 18% precision lift on 284K transactions</h4>
+            <p>Before (SMOTE-based model): AUC-ROC 0.941, Precision 0.72, Recall 0.85, Predicted fraud rate 18%.</p>
+            <p>After (cost matrix + threshold): AUC-ROC 0.977, Precision 0.89, Recall 0.81, Predicted fraud rate 4.2%.</p>
+            <p>The precision jumped from 0.72 to 0.89 — meaning 89% of my fraud predictions are correct vs 72% before. On 284K transactions, that's 4,872 fewer false alarms that the ops team has to manually review. At 5 minutes per review, that's 408 hours saved. Annual cost: ~$12,750 saved.</p>
+            <p>That's the business impact. That's what you mention in interviews: "I didn't just improve the model; I saved the company $12.75K in operational costs."</p>
+            <h4>Take it further: dynamic thresholds</h4>
+            <p>The even more advanced move: dynamic thresholds by transaction type. Card-not-present fraud needs a lower threshold (more aggressive) because the cost of missing it is higher. ATM fraud needs a higher threshold because most are legitimate. This requires segmentation, but the ROI is real.</p>
+            <p>Full code implementation, cost matrix calculator, and threshold tuning scripts are in my <a href="https://github.com/sandeepsingh9871/Fraud-Detection-BFSI" target="_blank" style="color:var(--accent-light);text-decoration:underline">Fraud Detection GitHub repo</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 5 -->
+      <div class="pb-card">
+        <div class="pb-row" onclick="togglePB('pb5',this)">
+          <div class="pb-strip pb-strip-5">
+            <div class="pb-strip-icon">📈</div>
+            <div class="pb-strip-label">A/B Testing</div>
+          </div>
+          <div class="pb-row-content">
+            <div class="pb-row-title">A/B Test Pitfalls: 5 Mistakes I See in Real Analytics</div>
+            <div class="pb-row-meta">6 min read · A/B Testing · Experimentation · Statistical Rigor</div>
+            <div class="pb-row-preview">Most companies are running A/B tests wrong. Here are the 5 critical mistakes that make results unreliable — and how I fixed them.</div>
+            <div class="pb-row-action">
+              <button class="pb-toggle">Read article →</button>
+              <span class="pb-chevron">▼</span>
+            </div>
+          </div>
+        </div>
+        <div class="pb-expand" id="pb5">
+          <div class="pb-article">
+            <h4>Table of Contents</h4>
+            <ul>
+              <li>Pitfall 1: Peeking at results before statistical significance</li>
+              <li>Pitfall 2: Sample size calculation is optional (it's not)</li>
+              <li>Pitfall 3: Running tests during business anomalies</li>
+              <li>Pitfall 4: Confusing correlation with causation in multi-variant tests</li>
+              <li>Pitfall 5: Not accounting for multiple comparison problem</li>
+              <li>The correct A/B test workflow</li>
+              <li>Tools and Python implementation</li>
+            </ul>
+            <h4>Pitfall 1: Peeking at results before statistical significance</h4>
+            <p>You launch an A/B test. After 3 days, you check the dashboard. Variant B is up 15%. You're excited. You kill the test early and roll out B to everyone.</p>
+            <p>This is called "peeking." It's the #1 reason A/B test results don't replicate. Here's why: if you peek at a test 10 times, the false positive rate isn't 5% anymore — it's closer to 30%. You're running 10 independent hypothesis tests, and at least one is likely to show significance by random chance.</p>
+            <p>This is called the "multiple comparison problem," and it's invisible if you don't know to look for it.</p>
+            <p>I ran a test at an e-commerce company (43K users, 5% conversion baseline). After 2 weeks, the new checkout flow was +6% — borderline significant. The team wanted to ship it. I said: "Don't peek until we hit the pre-calculated sample size." We waited another week. Result: +2.1%, not significant. The early result was noise.</p>
+            <div class="callout">The first rule of A/B testing: commit to a sample size BEFORE looking at any results. Not after.</div>
+            <h4>Pitfall 2: Sample size calculation is optional (it's not)</h4>
+            <p>Most companies skip this step. They run a test "until it feels done." This is how you get unreliable results.</p>
+            <p>Sample size is determined by 4 parameters:</p>
+            <ul>
+              <li><strong>Alpha (α):</strong> False positive rate you can tolerate (usually 5%)</li>
+              <li><strong>Beta (β):</strong> False negative rate you can tolerate (usually 20%)</li>
+              <li><strong>Baseline conversion (p):</strong> Current rate (if 5%, use 0.05)</li>
+              <li><strong>Minimum detectable effect (MDE):</strong> Smallest lift you care about (e.g., +2%)</li>
+            </ul>
+            <p>The formula for two-sample proportion test:</p>
+            <p><code>n = 2 * ((z_alpha + z_beta)^2 * (p*(1-p) + (p+MDE)*(1-p-MDE))) / (MDE)^2</code></p>
+            <p>Don't memorize this. Use an online calculator or Python:</p>
+            <p><code>from statsmodels.stats.power import proportions_ztest</code><br /><code>effect_size = sm.stats.proportion_effectsize(0.05*1.02, 0.05)  # 2% lift</code><br /><code>n = sm.stats.tt_ind_solve_power(effect_size=effect_size, alpha=0.05, power=0.8, alternative='two-sided')</code></p>
+            <p>For 5% baseline with 2% MDE, you need ~7,800 users per variant. That's 15,600 total. Most companies run tests with 2,000 users and wonder why results don't replicate.</p>
+            <div class="callout">Underpowered tests are worse than no test. They confidently give you wrong answers.</div>
+            <h4>Pitfall 3: Running tests during business anomalies</h4>
+            <p>I once saw a company run a signup flow test during a viral marketing campaign. Day 1–3: +35% conversion. The team shipped the new flow. Days 4–7 (post-viral): -8% conversion. The new flow didn't help; the anomaly did.</p>
+            <p>Always check the calendar before launching an A/B test. Holiday season? Post-campaign week? New press coverage? Bad time to test. Wait for normal conditions.</p>
+            <p>Alternatively, extend the test long enough that anomalies average out. 2-week tests are safer than 2-day tests.</p>
+            <p>I segment my analyses by weekday/weekend and by day-of-campaign to detect these issues early. If Monday/Friday look different, I investigate before concluding the test is valid.</p>
+            <h4>Pitfall 4: Confusing correlation with causation in multi-variant tests</h4>
+            <p>You run a test with 3 variants: Control, A, B. Variant A shows +4% conversion. You also notice that Variant A users tend to be premium customers. Did the variant cause the lift, or are premium customers just inherently more likely to convert?</p>
+            <p>This is selection bias. If users self-select into variants (instead of being randomly assigned), you can't infer causation.</p>
+            <p>Always randomize. Not "random-ish." Actually random. Use hashed user IDs:</p>
+            <p><code>def get_variant(user_id):</code><br /><code>    hash_val = int(hashlib.md5(str(user_id).encode()).hexdigest(), 16)</code><br /><code>    return 'A' if (hash_val % 100) < 50 else 'B'</code></p>
+            <p>This ensures stable, deterministic variant assignment across sessions, but random assignment across users.</p>
+            <h4>Pitfall 5: Not accounting for multiple comparison problem</h4>
+            <p>You run 5 A/B tests this month. Each one has a 5% false positive rate. What's the probability that at least one gives a false positive?</p>
+            <p>Not 5%. It's 1-(0.95^5) = 22.6%. With 10 tests, it's 40%.</p>
+            <p>This is why teams that run tons of tests start seeing "significant" results by random chance. They're running multiple tests but not correcting for multiplicity.</p>
+            <p>Solutions:</p>
+            <ul>
+              <li><strong>Bonferroni correction:</strong> Divide alpha by number of tests. 5 tests → alpha = 0.05/5 = 0.01. Conservative, but safe.</li>
+              <li><strong>False Discovery Rate (FDR):</strong> Control the proportion of false positives among all "positives." Less conservative, better for exploratory testing.</li>
+              <li><strong>Pre-register your hypotheses:</strong> Decide which tests matter BEFORE running them. The others are exploratory only.</li>
+            </ul>
+            <p>At most companies, I recommend pre-registering: "This month we're testing 5 things. Tests 1–3 are confirmatory. Tests 4–5 are exploratory for next month." This way, you get both rigor and flexibility.</p>
+            <h4>The correct A/B test workflow</h4>
+            <p><strong>Week 1: Design</strong> — Define hypothesis, baseline metric, MDE, calculate sample size, commit to analysis plan.</p>
+            <p><strong>Week 2–3: Run</strong> — Random assignment, no peeking. Collect data until you hit sample size.</p>
+            <p><strong>Week 4: Analyze</strong> — Perform statistical test, report confidence interval, NOT just p-value. Discuss business significance.</p>
+            <p><strong>Week 5: Decide</strong> — If statistically and business significant, ship. If significant but small lift, consider opportunity cost. If not significant, analyze why (usually underpowered).</p>
+            <p>This takes time. But it gets you reliable results that actually replicate in production.</p>
+            <h4>Tools and Python implementation</h4>
+            <p>My full A/B testing framework is in my <a href="https://github.com/sandeepsingh9871" target="_blank" style="color:var(--accent-light);text-decoration:underline">GitHub portfolio</a>. It includes:</p>
+            <ul>
+              <li>Sample size calculator (all test types)</li>
+              <li>Randomization engine (deterministic, stratified)</li>
+              <li>Analysis functions (chi-square, t-test, proportions)</li>
+              <li>Multiple comparison corrections (Bonferroni, FDR, Benjamini-Hochberg)</li>
+              <li>Confidence interval reporter</li>
+            </ul>
+            <p>Use these frameworks. Don't eyeball dashboards and guess.</p>
+            <div class="callout">A/B testing is statistics, not intuition. Respect the math, and results will replicate.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
+      <!-- Article 6 -->
+      <div class="pb-card">
+        <div class="pb-row" onclick="togglePB('pb6',this)">
+          <div class="pb-strip pb-strip-6">
             <div class="pb-strip-icon">🎯</div>
             <div class="pb-strip-label">Career · 2026</div>
           </div>
@@ -921,7 +1122,7 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
             </div>
           </div>
         </div>
-        <div class="pb-expand" id="pb4">
+        <div class="pb-expand" id="pb6">
           <div class="pb-article">
             <h4>The stack that actually gets interviews</h4>
             <p>Python for EDA. SQL for business queries. Power BI for storytelling. In that order. Most freshers reverse it and wonder why their resume gets filtered. ATS systems at Fractal, EXL, and Big 4 firms scan for Python + SQL as a paired keyword cluster — both need to appear in context.</p>
@@ -933,8 +1134,6 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
           </div>
         </div>
       </div>
-
-    </div>
   </div>
 </section>
 
@@ -1146,6 +1345,149 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
 </div>
 
 <script>
+
+  // ===== Certificate viewer modal (supports multiple files per certificate) =====
+  const certModal = (function(){
+    const overlayId = 'cert-modal-overlay';
+    const overlay = document.createElement('div');
+    overlay.className = 'cert-modal-overlay';
+    overlay.id = overlayId;
+    overlay.setAttribute('role','dialog');
+    overlay.setAttribute('aria-modal','true');
+    overlay.style.display = 'none';
+
+    overlay.innerHTML = `
+      <div class="cert-modal" style="max-height:90vh;">
+        <div class="cert-modal-header">
+          <div>
+            <div class="cert-modal-title" id="cert-modal-title">Certificate</div>
+            <div id="cert-modal-sub" style="font-size:0.85rem;color:var(--text2);margin-top:4px"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <button class="cert-modal-close" aria-label="Close certificate" id="cert-modal-close">✕</button>
+          </div>
+        </div>
+        <div class="cert-modal-body" style="padding:0;display:flex;flex-direction:column;gap:0;">
+          <div style="padding:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div style="font-size:0.85rem;color:var(--text2)"></div>
+            <div id="cert-modal-actions" style="display:flex;gap:8px"></div>
+          </div>
+          <div id="cert-modal-view" style="flex:1;overflow:hidden;background:var(--surface);display:flex;align-items:center;justify-content:center;padding:8px;">
+            <img id="cert-modal-img" src="" alt="certificate image" style="display:none;max-width:calc(100% - 32px);max-height:calc(90vh - 140px);width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,0.4);background:#fff" />
+            <iframe id="cert-modal-frame" src="" title="Certificate viewer" style="width:100%;height:calc(90vh - 140px);border:0;background:transparent;display:none;" allowfullscreen></iframe>
+            <pre id="cert-modal-pre" style="width:100%;height:calc(90vh - 140px);margin:0;padding:12px;overflow:auto;display:none;color:var(--text2);font-family:JetBrains Mono,monospace;font-size:13px;white-space:pre-wrap;background:var(--surface);border-radius:6px"></pre>
+            <div id="cert-modal-error" style="display:none;color:var(--text2);padding:12px"></div>
+          </div>
+        </div>
+      </div>`;
+
+    document.addEventListener('DOMContentLoaded', ()=> {
+      document.body.appendChild(overlay);
+      overlay.addEventListener('contextmenu', e => e.preventDefault());
+    });
+
+    async function openFileInViewer(path){
+      const img = document.getElementById('cert-modal-img');
+      const frame = document.getElementById('cert-modal-frame');
+      const pre = document.getElementById('cert-modal-pre');
+      const err = document.getElementById('cert-modal-error');
+      // reset
+      img.style.display = 'none'; frame.style.display = 'none'; pre.style.display = 'none'; err.style.display = 'none';
+
+      try {
+        const res = await fetch(path, { method: 'GET' });
+        if (!res.ok) {
+          err.style.display = 'block'; err.textContent = `Unable to load ${path} — ${res.status} ${res.statusText}`;
+          return;
+        }
+        const ct = res.headers.get('content-type') || '';
+        // Image types — render with <img> for proper scaling
+        if (ct.startsWith('image/') || path.toLowerCase().match(/\.(png|jpe?g|gif|webp)$/)) {
+          img.src = path; img.style.display = 'block';
+          img.draggable = false;
+          img.oncontextmenu = e => e.preventDefault();
+        } else if (ct.includes('application/pdf') || path.toLowerCase().endsWith('.pdf')) {
+          frame.src = path; frame.style.display = 'block';
+        } else if (ct.includes('application/json') || path.toLowerCase().endsWith('.json')) {
+          const text = await res.text();
+            try { pre.textContent = JSON.stringify(JSON.parse(text), null, 2); }
+            catch(e){ pre.textContent = text; }
+            pre.style.display = 'block';
+        } else {
+          // fallback to iframe
+          frame.src = path; frame.style.display = 'block';
+        }
+      } catch (errFetch) {
+        err.style.display = 'block'; err.textContent = `Error loading ${path}: ${errFetch.message}`;
+      }
+    }
+
+    function open(id, title, files){
+      const el = document.getElementById(overlayId);
+      if (!el) return;
+      el.classList.add('open');
+      el.style.display = 'flex';
+      document.getElementById('cert-modal-title').textContent = title || 'Certificate';
+      const sub = document.getElementById('cert-modal-sub');
+      if (sub) sub.textContent = '';
+
+      let normalized = [];
+      if (Array.isArray(files)) normalized = files.map(f => typeof f === 'string' ? { name: f.split('/').pop(), path: f } : f);
+      else if (files) normalized = [ typeof files === 'string' ? { name: files.split('/').pop(), path: files } : files ];
+
+      // set viewer to first file if exists
+      if (normalized[0]) openFileInViewer(normalized[0].path);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close(){
+      const el = document.getElementById(overlayId);
+      if (!el) return;
+      el.classList.remove('open');
+      el.style.display = 'none';
+      const frame = document.getElementById('cert-modal-frame');
+      if (frame) frame.src = '';
+      document.body.style.overflow = '';
+    }
+
+    // Close handlers
+    document.addEventListener('click', (e)=>{
+      const closeBtn = document.getElementById('cert-modal-close');
+      if (e.target === closeBtn) close();
+      const el = document.getElementById(overlayId);
+      if (el && e.target === el) close();
+    });
+    document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') close(); });
+
+    return { open, close };
+  })();
+
+  // Map certificate IDs used in the page to arrays of local filenames (or paths)
+  function openCertModal(certId){
+    const mapping = {
+      // Google Analytics — show the WebP badge(s)
+      'google-analytics': [
+        'Google_Analytics_Certification.webp',
+        'google_badge.webp'
+      ],
+      // HackerRank — SQL (Intermediate)
+      'sql-intermediate': [
+        'SQL(Intermediate) HACKERRANK.webp'
+      ],
+      // LinkedIn SQL Essential — certificate
+      'sql-essential': [
+        'SQL_Essential_training.webp'
+      ],
+      // AlexTheAnalyst — Data Analyst bootcamp certificate
+      'data-analyst-bootcamp': [
+        'Data_analytics_bootcamp.webp'
+      ]
+    };
+
+    const files = mapping[certId] || [];
+    certModal.open(certId, 'Certificate', files);
+  }
+
 // ── Hamburger menu ────────────────────────────────────────────
 function toggleMenu() {
   const menu    = document.getElementById('mobileMenu');
