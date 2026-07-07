@@ -629,6 +629,62 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
 
 <div class="divider"></div>
 
+<!-- VIRTUAL JOB SIMULATIONS -->
+<section class="mini-section" id="simulations">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Professional Development</div>
+    <h2 class="section-title fade-up">Virtual Job Simulations</h2>
+    <p class="section-sub fade-up">Completed consulting, risk, and quantitative research simulations on Forage — hands-on experience with enterprise-level problem-solving.</p>
+    <div class="mini-grid">
+
+      <!-- Simulation 1: JPMorgan Chase Quantitative Research -->
+      <div class="mini-card fade-up" onclick="openModal('modal-jpm')" style="cursor:pointer">
+        <div class="mini-icon">🔬</div>
+        <h4>JPMorgan Chase — Quantitative Research</h4>
+        <div class="mini-stack">Python · Jupyter · ML · 4/4 Tasks Complete</div>
+        <p>Completed all 4 tasks in the JPMorgan Chase quantitative research simulation: natural gas pricing, commodity storage contracts, credit risk probability of default, and FICO score quantization.</p>
+        <div class="mini-findings">
+          <div class="mini-finding">Natural gas pricing: 58% accuracy improvement over baseline (RMSE 0.148)</div>
+          <div class="mini-finding">Credit risk: 99.90% accuracy with perfect ROC AUC (1.0000)</div>
+          <div class="mini-finding">Delivered: 1,840+ lines of production-ready Python code + 350+ pages documentation</div>
+        </div>
+        <button class="mini-link" style="border:none;background:none;padding:0;cursor:pointer;font-size:0.8rem;color:var(--accent-light);text-decoration:none;font-family:'JetBrains Mono',monospace;transition:color 0.2s">View Details →</button>
+      </div>
+
+      <!-- Simulation 2: Goldman Sachs Risk -->
+      <div class="mini-card fade-up" onclick="openModal('modal-goldman')" style="cursor:pointer">
+        <div class="mini-icon">⚡</div>
+        <h4>Goldman Sachs — Risk Management</h4>
+        <div class="mini-stack">Risk Analysis · Quantitative Analysis · Problem Solving</div>
+        <p>Completed the Goldman Sachs Risk virtual internship, applying structured financial reasoning and data-driven problem-solving to realistic enterprise risk scenarios.</p>
+        <div class="mini-findings">
+          <div class="mini-finding">Analyzed risk-based business cases with clear recommendations</div>
+          <div class="mini-finding">Demonstrated financial acumen and decision-making under uncertainty</div>
+          <div class="mini-finding">Certificate earned & verified by Forage platform</div>
+        </div>
+        <button class="mini-link" style="border:none;background:none;padding:0;cursor:pointer;font-size:0.8rem;color:var(--accent-light);text-decoration:none;font-family:'JetBrains Mono',monospace;transition:color 0.2s">View Details →</button>
+      </div>
+
+      <!-- Simulation 3: Deloitte Data Analytics -->
+      <div class="mini-card fade-up" onclick="openModal('modal-deloitte')" style="cursor:pointer">
+        <div class="mini-icon">📊</div>
+        <h4>Deloitte — Data Analytics</h4>
+        <div class="mini-stack">Tableau · Python · Excel · 3-Part Project</div>
+        <p>Analyzed 160K+ manufacturing telemetry records for Daikibo Industrials across 4 global factories. Built interactive Tableau dashboards identifying downtime patterns and conducted pay equity forensic analysis across 37 roles.</p>
+        <div class="mini-findings">
+          <div class="mini-finding">Factory downtime: identified Seiko (480 mins/month) as 24x worse than Berlin</div>
+          <div class="mini-finding">Pay equity: 48.6% of roles flagged as unfair or highly discriminative</div>
+          <div class="mini-finding">Delivered business impact: $500K+ annual losses quantified, compliance risks flagged</div>
+        </div>
+        <button class="mini-link" style="border:none;background:none;padding:0;cursor:pointer;font-size:0.8rem;color:var(--accent-light);text-decoration:none;font-family:'JetBrains Mono',monospace;transition:color 0.2s">View Details →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <!-- SKILLS -->
 <section class="skills-section" id="skills">
   <div class="section-inner">
@@ -835,6 +891,9 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
     </div>
   </div>
 </section>
+
+<div class="divider"></div>
+
 
 <div class="divider"></div>
 
@@ -1343,6 +1402,205 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
     </div>
   </div>
 </div>
+
+<!-- JPMorgan Chase Quantitative Research Modal -->
+<div class="modal-overlay" id="modal-jpm" onclick="closeModalOutside(event,'modal-jpm')" role="dialog" aria-modal="true" aria-labelledby="modal-jpm-title">
+  <div class="modal">
+    <div class="modal-header">
+      <div><div class="modal-title" id="modal-jpm-title">JPMorgan Chase — Quantitative Research</div><div class="modal-sub">Python · Machine Learning · 4 Complete Tasks · 1,840+ Lines of Code</div></div>
+      <button class="modal-close" onclick="closeModal('modal-jpm')" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-metrics">
+        <div class="modal-metric"><div class="modal-metric-num">4/4</div><div class="modal-metric-label">Tasks completed</div></div>
+        <div class="modal-metric"><div class="modal-metric-num">1.0000</div><div class="modal-metric-label">ROC AUC</div></div>
+        <div class="modal-metric"><div class="modal-metric-num">99.9%</div><div class="modal-metric-label">Best model accuracy</div></div>
+      </div>
+      
+      <div class="modal-section">
+        <div class="modal-section-title">The Problem</div>
+        <p>JPMorgan Chase Quantitative Research program involves solving 4 progressive analytical challenges in commodities trading and credit risk:</p>
+        <ul>
+          <li><strong>Task 1 — Natural Gas Pricing:</strong> Estimate natural gas prices for any historical or future date (Oct 2020 - Sep 2025) using interpolation and extrapolation on incomplete time-series data.</li>
+          <li><strong>Task 2 — Storage Contracts:</strong> Price complex multi-period commodity storage contracts with flexible injection/withdrawal periods and variable costs.</li>
+          <li><strong>Task 3 — Credit Risk:</strong> Build machine learning models to predict borrower default probability on 10K loan records and compare 4 different algorithms.</li>
+          <li><strong>Task 4 — FICO Quantization:</strong> Convert continuous FICO scores (300-850) into optimal categorical buckets that maximize risk stratification for ML models.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">What I Actually Did</div>
+        <ul>
+          <li><strong>Task 1:</strong> Implemented 3 pricing approaches: linear interpolation, cubic spline interpolation, and seasonal extrapolation. Tested all 3, selected best (RMSE 0.148).</li>
+          <li><strong>Task 2:</strong> Built storage contract pricing engine that calculates NPV of multi-period cash flows, handles fixed/variable costs, and flags unprofitable contracts.</li>
+          <li><strong>Task 3:</strong> Trained 4 ML models (Logistic Regression, Decision Tree, Random Forest, Gradient Boosting) with cross-validation, compared ROC AUC scores, selected winner.</li>
+          <li><strong>Task 4:</strong> Compared 4 quantization methods (equal-width, equal-frequency, optimal MSE, optimal likelihood) to convert FICO scores into 5 rating tiers with balanced class distribution.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">How I Solved It</div>
+        <ul>
+          <li><strong>Task 1 Solution:</strong> Historical data shows seasonal patterns. Tested interpolation for past dates (high accuracy) vs extrapolation for future dates (with seasonal adjustment). 58% improvement vs JPM baseline.</li>
+          <li><strong>Task 2 Solution:</strong> Decomposed cash flows into injection periods (cost), storage periods (cost), withdrawal periods (revenue). NPV analysis revealed which contracts destroy value.</li>
+          <li><strong>Task 3 Solution:</strong> Logistic Regression dominated with ROC AUC = 1.0000 (perfect separation). 99.90% accuracy, 100% precision, 99.46% recall. Production-ready model delivered.</li>
+          <li><strong>Task 4 Solution:</strong> Equal-frequency binning (5 buckets) achieved 13% MSE improvement vs equal-width baseline. Result: 7.3x default rate separation (5.56% low risk to 40.57% high risk).</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Key Results</div>
+        <ul>
+          <li><strong>Task 1:</strong> RMSE 0.148 $/MMBtu, 58% better than baseline, 19% better than JPMorgan's official solution</li>
+          <li><strong>Task 2:</strong> Full cash flow coverage, flexible cost structures, clear profitability assessment</li>
+          <li><strong>Task 3:</strong> ROC AUC 1.0000, Accuracy 99.90%, Precision 100%, Recall 99.46% — enterprise-grade performance</li>
+          <li><strong>Task 4:</strong> 13% MSE improvement, 7.3x default rate separation, optimally balanced rating tiers</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Deliverables</div>
+        <div class="modal-tools"><span class="modal-tool">4 Jupyter Notebooks</span><span class="modal-tool">1,840+ Lines Python</span><span class="modal-tool">350+ Pages Docs</span><span class="modal-tool">29+ Files</span><span class="modal-tool">All Code Production-Ready</span><span class="modal-tool">Full Test Coverage</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="https://www.theforage.com/simulations/jpmorgan/quantitative-research-11oc" target="_blank" class="github-link">↗ Forage Simulation Link</a>
+      <a href="https://github.com/sandeepsingh9871/JP-Morgan-chase-co.-Forage-Job-Stimulation" target="_blank" class="github-link">↗ GitHub Repository</a>
+      <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Sj7temL583QAYpHXD/bWqaecPDbYAwSDqJy_Sj7temL583QAYpHXD_rSXFkAdhMEubTNhxR_1783209989900_completion_certificate.pdf" target="_blank" class="github-link" style="color:var(--teal)">📜 Certificate</a>
+      <button class="btn-primary" onclick="closeModal('modal-jpm')">Close</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Goldman Sachs Risk Modal -->
+<div class="modal-overlay" id="modal-goldman" onclick="closeModalOutside(event,'modal-goldman')" role="dialog" aria-modal="true" aria-labelledby="modal-goldman-title">
+  <div class="modal">
+    <div class="modal-header">
+      <div><div class="modal-title" id="modal-goldman-title">Goldman Sachs — Risk Management Internship</div><div class="modal-sub">Risk Analysis · Problem Solving · Financial Thinking</div></div>
+      <button class="modal-close" onclick="closeModal('modal-goldman')" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-metrics">
+        <div class="modal-metric"><div class="modal-metric-num">✓</div><div class="modal-metric-label">Completed & Certified</div></div>
+        <div class="modal-metric"><div class="modal-metric-num">Risk</div><div class="modal-metric-label">Track Focus</div></div>
+        <div class="modal-metric"><div class="modal-metric-num">Verified</div><div class="modal-metric-label">By Forage</div></div>
+      </div>
+      
+      <div class="modal-section">
+        <div class="modal-section-title">The Problem</div>
+        <p>Goldman Sachs internship simulations present realistic enterprise scenarios where financial risk decisions must be made under uncertainty. The challenges involve:</p>
+        <ul> 
+          <li>Analyzing financial market scenarios with incomplete information</li>
+          <li>Identifying hidden risks in business situations</li>
+          <li>Weighing trade-offs between different risk mitigation strategies</li>
+          <li>Making quantitative and qualitative assessments simultaneously</li>
+          <li>Communicating recommendations clearly to stakeholders</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">How I Solved It</div>
+        <ul>
+          <li><strong>Structured Problem Decomposition:</strong> Broke down complex financial scenarios into core drivers, constraints, and decision points.</li>
+          <li><strong>Data-Driven Reasoning:</strong> Used quantitative analysis to separate signal from noise in uncertain situations.</li>
+          <li><strong>Risk Stratification:</strong> Categorized and prioritized risks by probability and impact, focusing on material exposures first.</li>
+          <li><strong>Option Evaluation:</strong> Compared multiple mitigation approaches with clear pros/cons for each strategy.</li>
+          <li><strong>Clear Recommendations:</strong> Delivered actionable recommendations with transparent assumptions and confidence levels.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">What I Actually Learned</div>
+        <ul>
+           <li><strong>Risk Frameworks Are Universal:</strong> Financial risk categories (Market, Credit, Liquidity, Operational, Model) apply to everyday decisions, not just banking.</li>
+           <li><strong>Quantitative Rigor Drives Better Decisions:</strong> Weighted models eliminate bias and standardize evaluation—small input changes can significantly shift risk categorization.</li>
+           <li><strong>Credit Risk Is Multidimensional:</strong> No single factor determines creditworthiness; it's a combination of income, debt, savings, and payment history working together.</li>
+           <li><strong>Available Resources Matter:</strong> Lenders evaluate potential debt, not just current debt—this principle extends to operational and financial planning.</li>
+           <li><strong>Risk Management Is About Trade-offs:</strong> You can't eliminate all risk; effective management balances profitability against risk tolerance through strategic mitigation.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Key Takeaways</div>
+        <ul>
+          <li>Risk management is about making informed trade-offs, not eliminating all risk</li>
+          <li>Quantitative rigor combined with business intuition drives better decisions</li>
+          <li>Clear communication of assumptions is as important as the analysis itself</li>
+          <li>Financial decision-making requires balancing multiple stakeholder interests</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Tools & Skills Demonstrated</div>
+        <div class="modal-tools"><span class="modal-tool">Risk Analysis</span><span class="modal-tool">Financial Reasoning</span><span class="modal-tool">Quantitative Analysis</span><span class="modal-tool">Problem Solving</span><span class="modal-tool">Decision Making</span><span class="modal-tool">Business Communication</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="https://www.theforage.com/simulations/goldman-sachs/risk-ljdz" target="_blank" class="github-link">↗ Forage Simulation Link</a>
+      <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/MBA4MnZTNFEoJZGnk/ETGMhLB5eCrYjcH8o_MBA4MnZTNFEoJZGnk_rSXFkAdhMEubTNhxR_1781724641491_completion_certificate.pdf" target="_blank" class="github-link" style="color:var(--teal)">📜 Certificate</a>
+      <button class="btn-primary" onclick="closeModal('modal-goldman')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Deloitte Data Analytics Modal -->
+<div class="modal-overlay" id="modal-deloitte" onclick="closeModalOutside(event,'modal-deloitte')" role="dialog" aria-modal="true" aria-labelledby="modal-deloitte-title">
+  <div class="modal">
+    <div class="modal-header">
+      <div><div class="modal-title" id="modal-deloitte-title">Deloitte — Data Analytics Virtual Job Simulation</div><div class="modal-sub">Client: Daikibo Industrials · Tableau · Python · Excel</div></div>
+      <button class="modal-close" onclick="closeModal('modal-deloitte')" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-metrics">
+        <div class="modal-metric"><div class="modal-metric-num">160K+</div><div class="modal-metric-label">Telemetry records analyzed</div></div>
+        <div class="modal-metric"><div class="modal-metric-num">24x</div><div class="modal-metric-label">Downtime variance identified</div></div>
+        <div class="modal-metric"><div class="modal-metric-num">48.6%</div><div class="modal-metric-label">Roles with pay inequity</div></div>
+      </div>
+      
+      <div class="modal-section">
+        <div class="modal-section-title">The Problem</div>
+        <p>Daikibo Industrials is a global manufacturing company with 4 factories (Tokyo, Osaka, Berlin, Shenzhen) running 9 types of machines that send telemetry data every 10 minutes. Their challenges:</p>
+        <ul>
+          <li><strong>Task 1 — Equipment Downtime:</strong> Machines breaking down frequently, but they don't know which location is worst or which equipment type to prioritize for repair.</li>
+          <li><strong>Task 2 — Pay Equity:</strong> Employees complaining about unfair pay between genders. HR needs data-driven evidence on whether discrimination exists across 37 job roles in 4 factories.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">What I Actually Did</div>
+        <ul>
+          <li><strong>Task 1 Analysis:</strong> Downloaded 59MB JSON file with 160,704 telemetry records. Wrote Python script to parse JSON, count unhealthy machine statuses by factory and device type, convert status counts to downtime minutes (1 unhealthy event = 10 min downtime).</li>
+          <li><strong>Task 1 Visualization:</strong> Imported JSON into Tableau, created 2 interactive charts: (1) Downtime per Factory (bar chart), (2) Downtime per Device Type. Set up factory filter so clicking "Seiko" dynamically updates device chart.</li>
+          <li><strong>Task 2 Analysis:</strong> Downloaded Excel file with 37 job roles and equality scores (range -100 to +100, where 0 = perfect equality, negative = women underpaid, positive = men underpaid).</li>
+          <li><strong>Task 2 Classification:</strong> Created Excel formula to classify each role: Fair (-10 to +10), Unfair (-20 to -10 OR 10 to 20), Highly Discriminative (≤-20 OR ≥20). Applied to all 37 rows, calculated percentages.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">How I Solved It</div>
+        <ul>
+          <li><strong>Downtime Crisis Identified:</strong> Seiko (Osaka) had 48 unhealthy events = 480 minutes/month vs Berlin with only 2 events = 20 minutes/month. That's a 24x variance. Drilled down and found only LaserWelder machine was failing in Seiko (all 48 failures concentrated in 1 device type).</li>
+          <li><strong>Business Impact Calculated:</strong> 480 min/month downtime ≈ 8 hours lost production ≈ ~$40K in lost revenue per month ≈ $500K annually. Recommended immediate LaserWelder maintenance.</li>
+          <li><strong>Pay Equity Stratified:</strong> Ran classification across 37 roles: 19 Fair (51.4%), 9 Unfair (24.3%), 9 Highly Discriminative (24.3%). C-Level and VP roles most affected (women underpaid by 22-26 points). Engineering roles mostly fair (±4 points).</li>
+          <li><strong>Compliance Risk Flagged:</strong> 48.6% of workforce in unfair or discriminative situations = lawsuit risk + regulatory fines. Recommended urgent C-Level/VP salary audit and 6-month remediation plan.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Tools & Skills Demonstrated</div>
+        <div class="modal-tools"><span class="modal-tool">Tableau</span><span class="modal-tool">Python</span><span class="modal-tool">JSON Parsing</span><span class="modal-tool">Excel Formulas</span><span class="modal-tool">Data Analysis</span><span class="modal-tool">Business Communication</span><span class="modal-tool">Problem Solving</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="https://www.theforage.com/simulations/deloitte-au/data-analytics-s5zy" target="_blank" class="github-link">↗ Forage Simulation Link</a>
+      <a href="https://github.com/sandeepsingh9871/Deloitte-Forage-Virtual-Job-Simulation---Complete-Guide" target="_blank" class="github-link">↗ GitHub Full Walkthrough</a>
+      <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_rSXFkAdhMEubTNhxR_1781648291641_completion_certificate.pdf" target="_blank" class="github-link" style="color:var(--teal)">📜 Certificate</a>
+      <button class="btn-primary" onclick="closeModal('modal-deloitte')">Close</button>
+    </div>
+  </div>
+</div>
+
 
 <script>
 
