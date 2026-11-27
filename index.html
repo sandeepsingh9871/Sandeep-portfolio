@@ -6,7 +6,7 @@
 <title>Sandeep Singh | Data Analyst | SQL, Python, Power BI | New Delhi</title>
 
 <!-- SEO -->
-<meta name="description" content="Sandeep Singh — Data Analyst with end-to-end projects in fraud detection (AUC-ROC 0.977), customer segmentation, and A/B testing across 1M+ records. Python · SQL · Power BI · XGBoost · Tableau. Open to roles at Fractal, EXL, KPMG, AmEx.">
+<meta name="description" content="Sandeep Singh — Data Analyst with end-to-end projects in fraud detection (test AUC-PR 0.864), customer segmentation, and A/B testing across 1M+ records. Python · SQL · Power BI · XGBoost · Tableau. Open to roles at Fractal, EXL, KPMG, AmEx.">
 <meta name="keywords" content="Data Analyst, Python, SQL, Power BI, Tableau, XGBoost, SHAP, RFM, BFSI, Fraud Detection, Customer Segmentation, New Delhi, Sandeep Singh">
 <meta name="author" content="Sandeep Singh">
 
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sandeepsingh9871.github.io/portfolio/">
 <meta property="og:title" content="Sandeep Singh | Data Analyst Portfolio">
-<meta property="og:description" content="End-to-end analytics projects in BFSI fraud detection, customer segmentation & A/B testing. AUC-ROC 0.977 · $12,750 saved · 43% conversion lift. Python · SQL · Power BI · XGBoost.">
+<meta property="og:description" content="End-to-end analytics projects in BFSI fraud detection, customer segmentation & A/B testing. Fraud model: test AUC-PR 0.864 with bootstrap confidence intervals and validation-selected threshold. Python · SQL · Power BI · XGBoost.">
 <meta property="og:image" content="sandeep-singh.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -477,7 +477,7 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
             <polyline points="40,160 70,140 110,108 160,72 220,48 290,38 360,35" fill="none" stroke="#818cf8" stroke-width="2.5" opacity="0.9"/>
             <line x1="40" y1="160" x2="360" y2="35" stroke="white" stroke-width="1" stroke-dasharray="4,4" opacity="0.18"/>
             <rect x="215" y="95" width="100" height="28" rx="5" fill="rgba(99,102,241,0.25)" stroke="#6366f1" stroke-width="1"/>
-            <text x="265" y="113" text-anchor="middle" font-family="Inter" font-size="11" fill="#818cf8" font-weight="bold">AUC-ROC 0.977</text>
+            <text x="265" y="113" text-anchor="middle" font-family="Inter" font-size="11" fill="#818cf8" font-weight="bold">AUC-ROC 0.979</text>
             <circle cx="160" cy="72" r="4" fill="#f59e0b" opacity="0.9"/>
             <circle cx="220" cy="48" r="3" fill="#ef4444" opacity="0.8"/>
             <text x="200" y="20" text-anchor="middle" font-family="Inter" font-size="11" fill="white" opacity="0.5">Credit Card Fraud · 284K Transactions</text>
@@ -486,11 +486,11 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
         </div>
         <div class="proj-card-body">
           <h3>Credit Card Fraud Detection & Risk Analytics</h3>
-          <div class="proj-impact">Caught 88.8% of fraud — $12,750 net saving vs no-model baseline</div>
+          <div class="proj-impact">Validation-controlled holdout: caught 79.6% of fraud (78 of 98) at 91.8% precision</div>
           <div class="proj-metrics">
-            <div class="proj-metric">XGBoost + SHAP on 284K transactions — AUC-ROC 0.977, F1 0.849</div>
-            <div class="proj-metric">Fraud peaks at 2–4am; 70%+ under $100 — card-testing pattern via SQL</div>
-            <div class="proj-metric">Cost-optimised threshold (0.09): $12,750 saved vs default model setup</div>
+            <div class="proj-metric">XGBoost: test AUC-PR 0.864 (95% CI 0.796–0.921), AUC-ROC 0.979</div>
+            <div class="proj-metric">Threshold 0.77 selected on validation; test cost $3,105 vs $2,730 at default 0.5 (assumed costs)</div>
+            <div class="proj-metric">Feature ablation: all engineered features lowered CV AUC-PR vs PCA-only (0.844 vs 0.852)</div>
           </div>
           <div class="proj-tech"><span class="tech-pill">Python</span><span class="tech-pill">XGBoost</span><span class="tech-pill">SHAP</span><span class="tech-pill">MySQL</span><span class="tech-pill">Tableau</span><span class="tech-pill">SMOTE</span><span class="tech-pill">scale_pos_weight</span></div>
           <button class="view-btn">View Project →</button>
@@ -1257,10 +1257,11 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
     </div>
     <div class="modal-body">
       <div class="modal-metrics">
-        <div class="modal-metric"><div class="modal-metric-num">0.977</div><div class="modal-metric-label">AUC-ROC score</div></div>
-        <div class="modal-metric"><div class="modal-metric-num">88.8%</div><div class="modal-metric-label">Fraud recall rate</div></div>
-        <div class="modal-metric"><div class="modal-metric-num">$12,750</div><div class="modal-metric-label">Net saving vs no model</div></div>
+        <div class="modal-metric"><div class="modal-metric-num">0.864</div><div class="modal-metric-label">Test AUC-PR (95% CI 0.796–0.921)</div></div>
+        <div class="modal-metric"><div class="modal-metric-num">79.6%</div><div class="modal-metric-label">Test recall (78 of 98)</div></div>
+        <div class="modal-metric"><div class="modal-metric-num">91.8%</div><div class="modal-metric-label">Test precision at threshold 0.77</div></div>
       </div>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin:-0.5rem 0 1.25rem">AUC-ROC: 0.979 (95% CI 0.959–0.994). Threshold 0.77 was selected on validation data and evaluated once on the held-out test set.</p>
       <div class="modal-section">
         <div class="modal-section-title">Problem Statement</div>
         <p>Build a fraud detection system on 284,807 real credit card transactions with a 577:1 class imbalance. The business goal was not just accuracy — it was minimising the total cost of wrong decisions: false negatives (missed fraud at $150 each) vs false positives (blocked legitimate transactions at $15 each).</p>
@@ -1268,23 +1269,32 @@ footer{padding:2rem 5%;display:flex;justify-content:space-between;align-items:ce
       <div class="modal-section">
         <div class="modal-section-title">8-Phase Pipeline</div>
         <ul>
-          <li>Phase 1 — MySQL SQL analysis: 5 queries, fraud rate by hour, card-testing pattern in amount buckets, 3 reusable views</li>
-          <li>Phase 2 — EDA: 8 charts; V14, V17, V12 are strongest predictors (correlation confirmed later by SHAP)</li>
-          <li>Phase 3 — Feature engineering: 8 new features including is_night, txn_velocity_1h, cyclical time encoding</li>
-          <li>Phase 4 — Imbalance: ran both SMOTE (Strategy B, AUC-PR 0.858) and scale_pos_weight=577 (Strategy A, AUC-PR 0.880) — scale_pos_weight won; threshold tuned to 0.09</li>
-          <li>Phase 5 — XGBoost + GridSearchCV, 5-fold stratified CV, AUC-PR as scoring metric</li>
-          <li>Phase 6 — SHAP explainability: 6 charts including waterfall plots for individual fraud/legit decisions</li>
-          <li>Phase 7 — Business ROI: cost matrix analysis, threshold optimisation at 0.09 (not default 0.5)</li>
-          <li>Phase 8 — Tableau dashboard: 4 interactive views with risk band drill-through</li>
+          <li><b>Phase 1 — MySQL:</b> 5 queries with window functions, 3 reusable views; fraud rate peaks at 2am (1.71%)</li>
+          <li><b>Phase 2 — EDA:</b> 8 charts; V17 (-0.33) and V14 (-0.30) most correlated with fraud; night fraud rate 3.7x day</li>
+          <li><b>Phase 3 — Feature engineering:</b> added amount, time, and traffic-level velocity features; removed constant rapid_repeat after validation</li>
+          <li><b>Phase 4 — Imbalance:</b> stratified train/validation/test split; SMOTE applied only to training data</li>
+          <li><b>Phase 5 — XGBoost:</b> selected on training data; test AUC-PR 0.864 and AUC-ROC 0.979, with 95% bootstrap confidence intervals</li>
+          <li><b>Phase 6 — SHAP:</b> top drivers V14, V4, V10, V12, V3; waterfall plots explain individual decisions</li>
+          <li><b>Phase 7 — Evaluation:</b> chose threshold 0.77 on validation; held-out test cost was $3,105 at 0.77 vs $2,730 at default 0.5, using assumed $150/$15 costs</li>
+          <li><b>Phase 8 — Tableau:</b> interactive risk analytics dashboard; dashboard metrics still need refreshing to reflect the upgraded evaluation</li>
         </ul>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">Key Insights</div>
         <ul>
-          <li>Fraud peaks at 2–4am — low-monitoring window; scheduling alerts to this period reduces FN cost</li>
-          <li>70%+ of fraud is under $100 — classic card-testing pattern confirmed by SQL bucketing</li>
-          <li>V14 and V17 top both correlation analysis and SHAP rankings — consistent signal throughout the pipeline</li>
-          <li>Threshold 0.09 (cost-optimised) saved $12,750 vs no model; default 0.5 threshold leaves $765 on the table</li>
+          <li>Fraud peaks at 2am (1.71%, ~10x the 0.17% average), a low-traffic hour</li>
+          <li>Fraud is two-sided by amount: most cases are under $10 (249), the highest rate is $500+ (0.37%); mid-range amounts are safest</li>
+          <li>The original test-tuned threshold (0.09) was optimistic; with validation-based selection, threshold 0.77 cost more on test than the default 0.5</li>
+          <li>Across 5-fold CV, PCA-only features averaged 0.8515 AUC-PR; all 37 features averaged 0.8441, while adding amount features alone reached 0.8541</li>
+          <li>The validation-selected threshold did not minimize cost on the held-out test set: the default 0.5 threshold was $375 lower under the assumed costs</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Limitations</div>
+        <ul>
+          <li>The test set contains 98 fraud cases; bootstrap intervals are wide, and the threshold selected on validation did not beat 0.5 on test cost</li>
+          <li>Costs use assumed $150 missed-fraud / $15 false-alarm values; no card ID is available, so velocity features are traffic-level</li>
+          <li>The dataset covers two days; random splitting does not establish performance on future transactions or under fraud-pattern drift</li>
         </ul>
       </div>
       <div class="modal-section">
